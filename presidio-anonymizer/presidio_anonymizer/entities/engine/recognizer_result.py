@@ -137,3 +137,9 @@ class RecognizerResult(PIIEntity):
 
         # otherwise the intersection is min(end) - max(start)
         return min(self.end, other.end) - max(self.start, other.start)
+if __name__ == "main":
+    data1 = {"entity_type": "PERSON", "score": 0.8,  "start": 0,  "end":  10}
+    result1 = RecognizerResult.from_json(data1)
+    data2 = {"entity_type": "PERSON", "score": 0.8,  "start": 0,  "end":  10}
+    result2 = RecognizerResult.from_json(data2)
+    overlap = result1.intersects(result2)
